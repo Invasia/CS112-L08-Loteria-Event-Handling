@@ -4,10 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="95bceaa6-6d54-4bd6-82cd-0714881f3de9" name="Changes" comment="test commit from pc">
+    <list default="true" id="95bceaa6-6d54-4bd6-82cd-0714881f3de9" name="Changes" comment="Step 1 completed : setting up scene with components (programmatic way)">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cs112/lab08/HelloApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cs112/lab08/HelloApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cs112/lab08/LoteriaCard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cs112/lab08/LoteriaCard.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -108,12 +107,21 @@
       <option name="project" value="LOCAL" />
       <updated>1761891692266</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Step 1 completed : setting up scene with components (programmatic way)">
+      <option name="closed" value="true" />
+      <created>1761991933132</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1761991933132</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="adding IntelliJ project structure" />
     <MESSAGE value="test commit from pc" />
-    <option name="LAST_COMMIT_MESSAGE" value="test commit from pc" />
+    <MESSAGE value="Step 1 completed : setting up scene with components (programmatic way)" />
+    <option name="LAST_COMMIT_MESSAGE" value="Step 1 completed : setting up scene with components (programmatic way)" />
   </component>
 </project>
