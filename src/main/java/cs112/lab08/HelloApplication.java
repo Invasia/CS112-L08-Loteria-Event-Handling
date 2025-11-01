@@ -65,14 +65,14 @@ public class HelloApplication extends Application {
         ImageView cardImageView = new ImageView( cardLogo.getImage() );
         Label messageLabel = new Label("Click the button below to randomly draw a card.");
         Button drawCardButton = new Button("Draw Random Card");
+        ProgressBar gameProgressBar = new ProgressBar(0.0);
 
         //CUSTOMIZE COMPONENTS
         messageLabel.setWrapText(true);
-        messageLabel.setAlignment(Pos.CENTER);
         messageLabel.setTextAlignment(TextAlignment.CENTER);
         cardImageView.setFitHeight(300);
         cardImageView.setPreserveRatio(true);
-        titleLabel.setFont(new Font(20.0));
+        titleLabel.setFont(new Font(15.0));
         drawCardButton.setOnAction(
                 new EventHandler<ActionEvent>() {
                     @Override
@@ -82,6 +82,7 @@ public class HelloApplication extends Application {
                             messageLabel.setText("GAME OVER. No more cards! Exit and run program again to reset ^_^");
                             cardImageView.setImage( cardLogo.getImage() );
                             drawCardButton.setDisable(true);
+                            gameProgressBar.setStyle("-fx-accent: red");
                         } else {
                             //get random card
                             LoteriaCard randomCard = shuffledCards[count];
@@ -93,6 +94,10 @@ public class HelloApplication extends Application {
                             messageLabel.setText( randomCard.getCardName() );
 
                             count++;
+
+                            //update progress bar
+                            double fillRatio = ((double)count) / shuffledCards.length; //basically 1 divided by 4
+                            gameProgressBar.setProgress(fillRatio);
                         }
                     }
                 }
@@ -100,9 +105,10 @@ public class HelloApplication extends Application {
 
         //ADD COMPONENTS
         VBox vbox = new VBox(); //simple layout, components are stacked on top of each other in added order
-        vbox.getChildren().addAll(titleLabel, cardImageView, messageLabel, drawCardButton); //either addAll or add(titleLabel)...add(cardImageView)...)
+        vbox.getChildren().addAll(titleLabel, cardImageView, messageLabel, drawCardButton, gameProgressBar); //either addAll or add(titleLabel)...add(cardImageView)...)
         vbox.setAlignment(Pos.CENTER);
         vbox.setSpacing(10); //takes care of spacing between label and the image
+
 
         //SETUP SCENE AND SHOW
         Scene scene = new Scene(vbox, 350, 500); //layout, dimensions of window

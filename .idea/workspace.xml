@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="95bceaa6-6d54-4bd6-82cd-0714881f3de9" name="Changes" comment="Step 2.9 completed : implemented handle method as anonymous class (programmatic way)">
+    <list default="true" id="95bceaa6-6d54-4bd6-82cd-0714881f3de9" name="Changes" comment="Hacker Challenge : before progress bar implemented">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/cs112/lab08/HelloApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cs112/lab08/HelloApplication.java" afterDir="false" />
     </list>
@@ -131,7 +131,15 @@
       <option name="project" value="LOCAL" />
       <updated>1761993290931</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Hacker Challenge : before progress bar implemented">
+      <option name="closed" value="true" />
+      <created>1761997997452</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1761997997452</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -140,6 +148,7 @@
     <MESSAGE value="Step 1 completed : setting up scene with components (programmatic way)" />
     <MESSAGE value="Step 2.5 completed : implemented handle method outside (programmatic way)" />
     <MESSAGE value="Step 2.9 completed : implemented handle method as anonymous class (programmatic way)" />
-    <option name="LAST_COMMIT_MESSAGE" value="Step 2.9 completed : implemented handle method as anonymous class (programmatic way)" />
+    <MESSAGE value="Hacker Challenge : before progress bar implemented" />
+    <option name="LAST_COMMIT_MESSAGE" value="Hacker Challenge : before progress bar implemented" />
   </component>
 </project>
