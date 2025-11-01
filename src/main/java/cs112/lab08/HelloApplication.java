@@ -8,9 +8,11 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
+import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -26,11 +28,33 @@ public class HelloApplication extends Application {
             new LoteriaCard("La Tecnología", "8.png", 8),
             new LoteriaCard("La ingeniería", "9.png", 9),
     };
+    private int count = 0;
+    private static LoteriaCard[] shuffledCards = shuffleLoteriaDeck();
 
-    //COMPONENT INSTANCES
-    ImageView cardImageView;
+    //will return a new (deep copy) of all loteria cards, shuffled
+    private static LoteriaCard[] shuffleLoteriaDeck() {
+        //deep copying the array itself
+        LoteriaCard[] cards = new LoteriaCard[LOTERIA_CARDS.length];
 
-    Label messageLabel;
+        //deep copying EACH card object
+        for(int i = 0; i < cards.length; i++) { //helps prevent null in line 39
+            cards[i] = new LoteriaCard(LOTERIA_CARDS[i]);
+        }
+
+        //shuffle
+        for(int i = 0; i < 10 * cards.length; i++) {
+            int randomInt1 = (int) (Math.random() * cards.length); //we're no longer using our constants but our local arrays!
+            int randomInt2 = (int) (Math.random() * cards.length);
+
+            //code to swap two objects in array
+            LoteriaCard temp = cards[randomInt1];
+            cards[randomInt1] = cards[randomInt2];
+            cards[randomInt2] = temp;
+
+        }
+
+        return cards;
+    }
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -38,11 +62,14 @@ public class HelloApplication extends Application {
         //removed FXML code, fill this in with components, scene, stage, etc.
         //SETUP COMPONENTS
         Label titleLabel = new Label("Welcome to EChALE STEM Loteria!");
-        cardImageView = new ImageView( cardLogo.getImage() );
-        messageLabel = new Label("Click the button below to randomly draw a card.");
+        ImageView cardImageView = new ImageView( cardLogo.getImage() );
+        Label messageLabel = new Label("Click the button below to randomly draw a card.");
         Button drawCardButton = new Button("Draw Random Card");
 
         //CUSTOMIZE COMPONENTS
+        messageLabel.setWrapText(true);
+        messageLabel.setAlignment(Pos.CENTER);
+        messageLabel.setTextAlignment(TextAlignment.CENTER);
         cardImageView.setFitHeight(300);
         cardImageView.setPreserveRatio(true);
         titleLabel.setFont(new Font(20.0));
@@ -50,18 +77,23 @@ public class HelloApplication extends Application {
                 new EventHandler<ActionEvent>() {
                     @Override
                     public void handle(ActionEvent actionEvent) {
-                        System.out.println("Button was clicked!");
+                        if(count == shuffledCards.length) {
+                            //end the game, bc of these we can actually get rid of the respective constant variables (optional)
+                            messageLabel.setText("GAME OVER. No more cards! Exit and run program again to reset ^_^");
+                            cardImageView.setImage( cardLogo.getImage() );
+                            drawCardButton.setDisable(true);
+                        } else {
+                            //get random card
+                            LoteriaCard randomCard = shuffledCards[count];
 
-                        //get random card
-                        int randomInt = (int) (Math.random() * LOTERIA_CARDS.length); //generate number 0-3
-                        LoteriaCard randomCard = LOTERIA_CARDS[randomInt];
+                            //image changes to card image
+                            cardImageView.setImage( randomCard.getImage() );
 
-                        //image changes to card image
-                        cardImageView.setImage( randomCard.getImage() );
+                            //message label changes to card name
+                            messageLabel.setText( randomCard.getCardName() );
 
-                        //message label changes to card name
-                        messageLabel.setText( randomCard.getCardName() );
-
+                            count++;
+                        }
                     }
                 }
         ); //who's handling button click? `this` class because we implemented above and that should override the handle() method
