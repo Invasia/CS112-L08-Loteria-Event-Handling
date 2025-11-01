@@ -15,7 +15,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class HelloApplication extends Application implements EventHandler<ActionEvent> {
+public class HelloApplication extends Application {
 
     //CONSTANTS
 
@@ -46,7 +46,25 @@ public class HelloApplication extends Application implements EventHandler<Action
         cardImageView.setFitHeight(300);
         cardImageView.setPreserveRatio(true);
         titleLabel.setFont(new Font(20.0));
-        drawCardButton.setOnAction(this); //who's handling button click? `this` class because we implemented above and that should override the handle() method
+        drawCardButton.setOnAction(
+                new EventHandler<ActionEvent>() {
+                    @Override
+                    public void handle(ActionEvent actionEvent) {
+                        System.out.println("Button was clicked!");
+
+                        //get random card
+                        int randomInt = (int) (Math.random() * LOTERIA_CARDS.length); //generate number 0-3
+                        LoteriaCard randomCard = LOTERIA_CARDS[randomInt];
+
+                        //image changes to card image
+                        cardImageView.setImage( randomCard.getImage() );
+
+                        //message label changes to card name
+                        messageLabel.setText( randomCard.getCardName() );
+
+                    }
+                }
+        ); //who's handling button click? `this` class because we implemented above and that should override the handle() method
 
         //ADD COMPONENTS
         VBox vbox = new VBox(); //simple layout, components are stacked on top of each other in added order
@@ -59,22 +77,6 @@ public class HelloApplication extends Application implements EventHandler<Action
         stage.setScene(scene);
         stage.setTitle("EChALE STEM Loteria"); //setting title of main window
         stage.show();
-    }
-
-    //HANDLE METHOD
-    @Override
-    public void handle(ActionEvent actionEvent) { //generic method used to handle when events occur (like handle button click)
-        System.out.println("Button was clicked!");
-
-        //get random card
-        int randomInt = (int) (Math.random() * LOTERIA_CARDS.length); //generate number 0-3
-        LoteriaCard randomCard = LOTERIA_CARDS[randomInt];
-
-        //image changes to card image
-        cardImageView.setImage( randomCard.getImage() );
-
-        //message label changes to card name
-        messageLabel.setText( randomCard.getCardName() );
     }
 
     public static void main(String[] args) {

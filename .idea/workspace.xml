@@ -4,8 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="95bceaa6-6d54-4bd6-82cd-0714881f3de9" name="Changes" comment="Step 1 completed : setting up scene with components (programmatic way)">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="95bceaa6-6d54-4bd6-82cd-0714881f3de9" name="Changes" comment="Step 2.5 completed : implemented handle method outside (programmatic way)">
       <change beforePath="$PROJECT_DIR$/src/main/java/cs112/lab08/HelloApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cs112/lab08/HelloApplication.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -115,13 +114,22 @@
       <option name="project" value="LOCAL" />
       <updated>1761991933132</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Step 2.5 completed : implemented handle method outside (programmatic way)">
+      <option name="closed" value="true" />
+      <created>1761992861490</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1761992861490</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="adding IntelliJ project structure" />
     <MESSAGE value="test commit from pc" />
     <MESSAGE value="Step 1 completed : setting up scene with components (programmatic way)" />
-    <option name="LAST_COMMIT_MESSAGE" value="Step 1 completed : setting up scene with components (programmatic way)" />
+    <MESSAGE value="Step 2.5 completed : implemented handle method outside (programmatic way)" />
+    <option name="LAST_COMMIT_MESSAGE" value="Step 2.5 completed : implemented handle method outside (programmatic way)" />
   </component>
 </project>
